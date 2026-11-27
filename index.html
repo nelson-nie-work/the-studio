@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Studio — EU EAA Accessibility Remediation &amp; Technical Localization</title>
+  <meta name="description" content="Independent e-commerce engineering consultancy specializing in EU EAA / WCAG 2.2 AA storefront remediation and multi-language hardware documentation localization.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #334155;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-ink: #14532d;
+      --max: 1020px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.3);
+      border-radius: 4px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 12px 18px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+    }
+    .brand-mark {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      padding: 4px 6px;
+    }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    .hero {
+      padding: 64px 0 48px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      max-width: 820px;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn-secondary:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .sec-intro {
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 0 28px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      background: #ffffff;
+    }
+    .card-muted {
+      background: var(--surface);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+    .price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 12px 0 4px;
+    }
+    .price-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .check-list {
+      padding-left: 20px;
+      margin: 12px 0 0;
+    }
+    .check-list li {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .badge-ok {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .policy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .policy-box h3 {
+      margin-top: 0;
+      font-size: 1.08rem;
+    }
+    .policy-box p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .policy-box p:last-child { margin-bottom: 0; }
+    footer {
+      background: var(--surface);
+      padding: 36px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>The Studio</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#services">Services &amp; Pricing</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#policies">Billing &amp; Refund Policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Hong Kong SAR · Global Remote Technical Consultancy</span>
+        <h1>Source-Level EU EAA Accessibility &amp; Technical Documentation for Hardware Brands</h1>
+        <p class="lead">
+          The Studio is an independent engineering and localization consultancy helping direct-to-consumer hardware and e-commerce brands achieve WCAG 2.2 Level AA readiness and publish engineering-grade multilingual manuals.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:nc1987231@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20The%20Studio">Request a Project Quote</a>
+          <a class="btn btn-secondary" href="#services">View Fixed-Scope Packages</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <h2 id="services-heading">Services &amp; Transparent Pricing</h2>
+        <p class="sec-intro">
+          All engagements are delivered remotely as fixed-scope digital engineering deliverables—source code patches, verified reports, or print-ready localized documentation. No recurring subscriptions or superficial overlay widgets.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge-ok">Core Offering · 3–5 Business Days</span>
+            <h3>EU EAA &amp; WCAG 2.2 AA Storefront Remediation</h3>
+            <p class="price">USD $499 – $1,499</p>
+            <p class="price-note">One-time fixed fee based on storefront template count (Shopify Liquid or custom React/Vue).</p>
+            <ul class="check-list">
+              <li>Live desktop (1440px) &amp; mobile (390px) WCAG 2.2 AA technical audit with annotated DOM evidence.</li>
+              <li>Source-level fixes across up to 5 core templates: homepage, collection, product page, cart drawer, and footer.</li>
+              <li>Remediation of pinch-to-zoom locks, color contrast, keyboard focus rings, ARIA labels, and 24&times;24px touch targets.</li>
+              <li>Manual keyboard checkout walkthrough + macOS Safari / VoiceOver assistive-technology verification.</li>
+              <li>EU EAA Annex V Accessibility Statement HTML ready to publish.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge-ok">Core Offering · 2–5 Business Days</span>
+            <h3>Hardware Manual &amp; Technical Localization</h3>
+            <p class="price">USD $300 – $1,200</p>
+            <p class="price-note">One-time fixed fee based on manual page count and target language pairs (DE, FR, ES, IT, JA, EN).</p>
+            <ul class="check-list">
+              <li>Multi-pass engineering translation with strict numeric, safety-warning, and specification QA checks.</li>
+              <li>Layout-preserving localized PDF delivery alongside clean editable Markdown/DOCX source files.</li>
+              <li>Consistent product terminology glossaries for consumer electronics, power stations, smart appliances, and coffee hardware.</li>
+              <li>Cross-verified against EU/US regulatory safety phrasing and unit conventions.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-heading">
+      <div class="wrap">
+        <h2 id="process-heading">Delivery &amp; Fulfillment Process</h2>
+        <p class="sec-intro">
+          Every project follows a documented, low-risk digital workflow with clear acceptance criteria before final payment.
+        </p>
+
+        <div class="grid-3">
+          <div class="card card-muted">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Scope &amp; Sample Review</h3>
+            <p>We review your live storefront URL or source manual and agree in writing on exact deliverables, timeline, and fixed price.</p>
+          </div>
+          <div class="card card-muted">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Source Remediation &amp; QA</h3>
+            <p>All work is implemented in an isolated duplicate theme, staging branch, or localized document build and verified across automated and manual checks.</p>
+          </div>
+          <div class="card card-muted">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Digital Handover &amp; Support</h3>
+            <p>You receive clean, merge-ready files (Git PR, Shopify theme patch, or print-ready PDF) plus a before/after verification report via email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies" aria-labelledby="policies-heading">
+      <div class="wrap">
+        <h2 id="policies-heading">Billing, Fulfillment &amp; Refund Policy</h2>
+        <p class="sec-intro">
+          Clear commercial terms for international B2B clients paying via Stripe Invoice or bank transfer.
+        </p>
+
+        <div class="grid-2">
+          <div class="policy-box">
+            <h3>Payment &amp; Fulfillment</h3>
+            <p><strong>Payment Methods:</strong> Online card payments (Visa, Mastercard, American Express, Apple Pay, Google Pay) processed securely via Stripe, or HKD/USD bank transfer.</p>
+            <p><strong>Invoicing Structure:</strong> Projects under USD $600 are billed 100% upon scope confirmation or delivery as agreed; projects above USD $600 are typically billed 50% upfront and 50% upon delivery of verified deliverables.</p>
+            <p><strong>Digital Delivery:</strong> All deliverables are intangible digital files delivered electronically within 2–5 business days from project kickoff. No physical goods are shipped.</p>
+          </div>
+
+          <div class="policy-box">
+            <h3>Cancellations, Revisions &amp; Refunds</h3>
+            <p><strong>Before Work Starts:</strong> Full 100% refund if you cancel in writing before implementation begins.</p>
+            <p><strong>After Delivery:</strong> Every engagement includes a <strong>14-day post-delivery revision window</strong> at no extra cost to resolve any regression, layout issue, or technical discrepancy against the agreed scope.</p>
+            <p><strong>Disputes &amp; Refund Requests:</strong> If deliverables materially fail to meet the written scope and cannot be rectified within 5 business days, a proportional or full refund will be issued to the original payment method. Contact <a href="mailto:nc1987231@gmail.com">nc1987231@gmail.com</a> for any billing questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 id="contact-heading">Contact The Studio</h2>
+        <div class="policy-box">
+          <p><strong>Operating Entity:</strong> The Studio (Independent Technical Consultancy · Operated by an individual consultant based in Hong Kong SAR)</p>
+          <p><strong>Email:</strong> <a href="mailto:nc1987231@gmail.com">nc1987231@gmail.com</a></p>
+          <p><strong>Business Hours:</strong> Monday – Friday, 09:00 – 19:00 HKT (UTC+8). Standard response time: within 1 business day.</p>
+          <p><strong>Privacy Notice:</strong> Client contact details, storefront staging links, and source manuals shared with The Studio are used solely to deliver the requested audit, remediation, or localization project and are never sold or shared with third parties.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong>The Studio</strong> · Independent Accessibility &amp; Technical Localization Consultancy<br>
+        <span>Hong Kong SAR · <a href="mailto:nc1987231@gmail.com">nc1987231@gmail.com</a></span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#policies">Refund &amp; Billing Policy</a></li>
+        <li><a href="accessibility.html">Accessibility Statement (EU Annex V)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
