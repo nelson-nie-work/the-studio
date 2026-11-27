@@ -5,25 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EAA Red-Box Auditor Privacy Policy — The Studio</title>
   <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #0f172a;
-      background: #ffffff;
-      font-size: 16px;
-      line-height: 1.65;
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #ffffff; font-size: 16px; line-height: 1.65; }
     a { color: #1d4ed8; }
-    a:focus-visible {
-      outline: 3px solid #0f172a;
-      outline-offset: 3px;
-      box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.3);
-    }
-    main {
-      max-width: 760px;
-      margin: 48px auto;
-      padding: 0 20px;
-    }
+    a:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.3); }
+    main { max-width: 760px; margin: 48px auto; padding: 0 20px; }
     h1 { font-size: 2rem; margin-bottom: 12px; }
     h2 { font-size: 1.25rem; margin-top: 28px; }
     .back { display: inline-block; margin-bottom: 20px; font-weight: 700; }
@@ -34,24 +19,24 @@
     <a class="back" href="index.html">&larr; Back to The Studio</a>
     <h1>Privacy Policy — EAA Red-Box Auditor</h1>
     <p>
-      <strong>EAA Red-Box Auditor</strong> (Chrome &amp; Microsoft Edge Manifest V3 extension by The Studio) runs 100% locally inside your browser. We do not operate a telemetry backend and never transmit inspected web page content or screenshots off your device.
+      <strong>EAA Red-Box Auditor</strong> (Chrome &amp; Microsoft Edge Manifest V3 extension by The Studio) runs locally inside your browser with <code>connect-src 'none'</code> and <code>preload: false</code>. We do not operate a telemetry backend and never transmit inspected web pages, audit findings, or screenshots off your device.
     </p>
 
-    <h2>1. Permissions &amp; Why They Are Used</h2>
+    <h2>1. Permissions &amp; Local Data Stored</h2>
     <ul>
-      <li><strong>activeTab</strong>: Inspects only the single browser tab you actively click the extension on, and captures a visible-tab screenshot only when you click "Export 3-Page PDF".</li>
-      <li><strong>scripting</strong>: Injects the locally bundled <code>axe-core</code> accessibility engine and red-box visual overlay into the active tab when you trigger an audit.</li>
-      <li><strong>storage</strong>: Temporarily stores your latest local audit result in <code>chrome.storage.local</code> solely to render the printable 3-page report page inside your browser.</li>
+      <li><strong>activeTab</strong>: Inspects only the single active browser tab when you click Run Audit, reads theme hints (e.g., Shopify theme name) solely to select matching CSS/Liquid fix snippets, and captures a visible-tab JPEG screenshot only when you click "Export 3-Page PDF".</li>
+      <li><strong>scripting</strong>: Injects the locally bundled <code>axe-core 4.10.2</code> engine and numbered red-box overlay into the active tab on demand.</li>
+      <li><strong>storage</strong>: When you click "Export 3-Page PDF", stores your latest audit snapshot (page URL without query string, page title, accessibility findings, and visible-tab JPEG screenshot) in <code>chrome.storage.local</code> solely to render <code>report.html</code> inside your browser. The screenshot may depict any information visible on that tab. This local snapshot never leaves your device, is overwritten on your next export, and is removed when you uninstall the extension or clear extension storage. Private/Incognito windows are disallowed (<code>"incognito": "not_allowed"</code>).</li>
     </ul>
 
-    <h2>2. Zero Data Collection or Third-Party Sharing</h2>
+    <h2>2. Limited Use &amp; Zero External Sharing</h2>
     <p>
-      The extension does not collect browsing history, cookies, form inputs, personal identifiers, or analytics. No remote code is fetched or executed.
+      The Studio's use of information received from browser APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. No browsing history, cookies, analytics, or captured screenshots are ever transmitted, sold, or shared with third parties. Clicking "Copy Fix Patch" writes generated code snippets to your local clipboard only when triggered by you.
     </p>
 
-    <h2>3. Contact</h2>
+    <h2>3. Publisher &amp; Contact</h2>
     <p>
-      Questions or support inquiries:
+      Published by <strong>The Studio</strong> (<a href="https://nelson-nie-work.github.io/the-studio/">nelson-nie-work.github.io/the-studio</a>). For privacy or support inquiries, email
       <a href="mailto:nc1987231@gmail.com">nc1987231@gmail.com</a>.
     </p>
     <p><small>Effective date: 2026-11-27.</small></p>
